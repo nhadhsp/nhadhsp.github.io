@@ -1,12 +1,22 @@
-
-
-
-  /* Photo slideshow for the homepage header.
+/* Photo slideshow for the homepage header.
    Every element with data-carousel becomes a slideshow: arrows, dots, autoplay,
    keyboard arrows and swipe on phones. Without JavaScript the first photo still shows. */
 (function () {
   document.querySelectorAll('[data-carousel]').forEach(function (root) {
     var slides = Array.prototype.slice.call(root.querySelectorAll('.slide'));
+
+    // Show every photo whole: behind it, a blurred copy of the same photo fills the frame,
+    // so portrait and landscape photos both fit without being cropped
+    slides.forEach(function (slide) {
+      var img = slide.querySelector('img');
+      if (!img || slide.querySelector('.backdrop')) return;
+      var backdrop = document.createElement('span');
+      backdrop.className = 'backdrop';
+      backdrop.setAttribute('aria-hidden', 'true');
+      backdrop.style.backgroundImage = 'url("' + img.src + '")';
+      slide.insertBefore(backdrop, img);
+    });
+
     if (slides.length < 2) return;
 
     var caption = root.querySelector('.carousel-caption');
